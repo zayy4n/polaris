@@ -1,0 +1,19 @@
+body {
+    margin: 0;
+    padding:20px;
+    background: #080c16;
+    color: #e6edf7;
+    font-family: sans-serif;
+}
+
+canvas {
+    display: block;
+    margin: 16px 0;
+    background: #0d1526;
+    border: 1px solid #253659;
+    border-radius: 50%;
+}
+
+input {
+    margin: 0 8px 0 4px;
+}
