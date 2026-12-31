@@ -51,3 +51,14 @@ function equatorialToHorizontal(raHours, decDeg, latDeg, lonDeg, date) {
         az: azDeg
     };
 }
+
+//Project altitude and azimuth (both in deg) onto a dome thing at (cx,cy)
+// Looking up towards the sky- North is top, East is left, South is bottom, West is Right
+function projectToDome(altDeg, azDeg, cx, cy, radius) {
+    const r = ((90 - altDeg)/90) * radius;
+    const azRad = azDeg * deg_to_rad;
+    return {
+        x: cx - r * Math.sin(azRad),
+        y: cy - r * Math.cos(azRad)
+    };
+}
