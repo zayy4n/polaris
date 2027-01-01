@@ -27,6 +27,27 @@ function drawDomeBase({cx,cy,radius}) {
     ctx.lineWidth = 2;
     ctx.stroke();
 
+    //30 and 60 degree altitude rings
+    // **90 degree is center and 0 is outer circle
+    ctx.save();
+    ctx.setLineDash([4,5]);
+    ctx.strokeStyle = "rgba(148, 163, 184, 0.2)";
+    ctx.lineWidth = 1;
+
+    [30,60].forEach((alt) => {
+        const r = ((90 - alt) / 90) * radius;
+        ctx.stroke();
+    });
+
+    //adding crosshairs
+    ctx.beginPath();
+    ctx.moveTo(cx, cy - radius);
+    ctx.lineTo(cx, cy + radius);
+    ctx.moveTo(cx-radius, cy);
+    ctx.lineTo(cx +radius, cy);
+    ctx.stroke();
+    ctx.restore();
+
     ctx.fillStyle = "#c7d5f0";
     ctx.font = "14px sans-serif";
     ctx.textAlign = "center";
