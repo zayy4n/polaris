@@ -171,6 +171,19 @@ canvas.addEventListener("click", (e) => {
     }
 });
 
+canvas.addEventListener("mousemove", (e) => {
+    const rect = canvas.getBoundingClientRect();
+    const scaleX = canvas.width / rect.width;
+    const scaleY = canvas.height / rect.height;
+    const mouseX = (e.clientX - rect.left) * scaleX;
+    const mouseY = (e.clientY - rect.top) * scaleY;
+
+    const overStar = visibleStars.some(
+        (star) => Math.hypot(mouseX - star.x, mouseY - star.y) <= star.radius + 8
+    );
+    canvas.style.cursor = overStar ? "pointer" : "default";
+});
+
 [latInput, lonInput, hoursInput].forEach((el) => {
     if (el) {
         el.addEventListener("input", renderSky);
