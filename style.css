@@ -56,3 +56,36 @@ input[type="number"] {
     font-size: 0.9rem;
     text-align: center;
 }
+
+#help-toggle {
+    margin-top: 8px;
+    padding: 4px 10px;
+    font-size: 0.8rem;
+    color: #c7d5f0;
+    background: #131e36;
+    border: 1px solid #2b406e;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+#help-toggle:hover {
+    background: #1a2948;
+}
+
+#help-panel {
+    max-width: 540px;
+    margin-top: 8px;
+    padding: 8px 12px;
+    font-size: 0.78rem;
+    line-height: 1.4;
+    color: #cbd5e1;
+    background: #0d1526;
+    border: 1px solid #253659;
+    border-radius: 8px;
+    text-align: left;
+}
+
+#help-panel p{
+    margin: 4px 0;
+}
+
