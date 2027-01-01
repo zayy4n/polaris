@@ -23,7 +23,7 @@ function drawDomeBase({cx,cy,radius}) {
     ctx.lineWidth = 2;
     ctx.stroke();
 
-    ctx.fillStyle = "c7d5f0";
+    ctx.fillStyle = "#c7d5f0";
     ctx.font = "14px sans-serif";
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
@@ -34,8 +34,11 @@ function drawDomeBase({cx,cy,radius}) {
     ctx.fillText("W", cx + radius + 14, cy);
 }
 
-function getStarRadius(mag) {
-    return Math.max(1.8, 4.6 - mag * 0.55);
+function getStarStyle(mag) {
+    // lower mag implies brighter star
+    const radius = Math.max(1.5, Math.min(7.5, 5.2 - mag * 1.15));
+    const alpha =  Math.max(0.45, Math.min(1, 0.95 - mag * 0.12));
+    return { radius, alpha };
 }
 
 function renderSky() {
@@ -47,7 +50,7 @@ function renderSky() {
     const hoursOffset = parseFloat(hoursInput?.value) || 0;
 
     if (hoursLabel) {
-        hoursLabel.textContent = '${hoursOffset}h';
+        hoursLabel.textContent = `${hoursOffset}h`;
     }
 
     const targetDate = new Date(Date.now() + hoursOffset * 3600 * 1000);
@@ -71,9 +74,18 @@ function renderSky() {
             metrics.radius
         );
 
+        const {radius, alpha} = getStarStyle(star.mag);
+
+        if (star.mag < 0.5) {
+            ctx.beginPath();
+            ctx.arc(x,y, radius * 2.2, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(186, 215, 255, ${alpha * 0.22})`;
+            ctx.fill();
+        }
+
         ctx.beginPath();
-        ctx.arc(x,y, getStarRadius(star.mag), 0, Math.PI * 2);
-        ctx.fillStyle = "#f8fafc";
+        ctx.arc(x,y, radius, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(248, 250, 252, ${alpha})`;
         ctx.fill();
     }
 }
