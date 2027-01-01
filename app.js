@@ -122,6 +122,16 @@ function renderSky() {
             ctx.stroke();
         }
 
+        if (star.mag < 1.0 || star.name === selectedStarName) {
+            ctx.fillStyle = star.name === selectedStarName
+                ? "#bae6fd"
+                : "rgba(226, 232, 240, 0.78)";
+            ctx.font = "11px sans-serif";
+            ctx.textAlign = "left";
+            ctx.textBaseline = "bottom";
+            ctx.fillText(star.name, x + radius + 4 , y - 2);
+        }
+
         visibleStars.push({
             name: star.name,
             mag: star.mag,
