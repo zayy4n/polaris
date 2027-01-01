@@ -191,4 +191,15 @@ canvas.addEventListener("mousemove", (e) => {
     }
 });
 
+const helpToggle = document.getElementById("help-toggle");
+const helpPanel = document.getElementById("help-panel");
+
+if (helpToggle && helpPanel) {
+    helpToggle.addEventListener("click", () => {
+        const isOpen = !helpPanel.hidden;
+        helpPanel.hidden = isOpen;
+        helpToggle.setAttribute("aria-expanded", String(!isOpen));
+    });
+}
+
 renderSky();
