@@ -6,6 +6,10 @@ const latInput = document.getElementById("lat") || numberInputs[0];
 const lonInput = document.getElementById("lon") || numberInputs[1];
 const hoursInput = document.getElementById("hours") || document.querySelector('input[type="range"]');
 const hoursLabel = document.getElementById("hours-value");
+const selectedLabel =  document.getElementById("selected-star") || document.body.lastElementChild;
+
+let visibleStars = [];
+let selectedStarName = null;
 
 function getDomeMetrics() {
     const cx = canvas.width / 2;
@@ -44,6 +48,7 @@ function getStarStyle(mag) {
 function renderSky() {
     const metrics = getDomeMetrics();
     drawDomeBase(metrics);
+    visibleStars = [];
 
     const latDeg = parseFloat(latInput?.value) || 0;
     const lonDeg = parseFloat(lonInput?.value) || 0;
@@ -87,8 +92,53 @@ function renderSky() {
         ctx.arc(x,y, radius, 0, Math.PI * 2);
         ctx.fillStyle = `rgba(248, 250, 252, ${alpha})`;
         ctx.fill();
+
+        if (star.name === selectedStarName) {
+            ctx.beginPath();
+            ctx.arc(x, y,radius + 5,0, Math.PI * 2);
+            ctx.strokeStyle = "#7dd3fc";
+            ctx.lineWidth = 1.5;
+            ctx.stroke();
+        }
+
+        visibleStars.push({
+            name: star.name,
+            mag: star.mag,
+            alt,
+            az,
+            x,
+            y,
+            radius
+        });
     }
 }
+
+canvas.addEventListener("click", (e) => {
+    const rect =  canvas.getBoundingClientRect();
+    const scaleX = canvas.width / rect.width;
+    const scaleY = canvas.height / rect.height;
+    const clickX = (e.clientX - rect.left) * scaleX;
+    const clickY = (e.clientY - rect.top) * scaleY;
+
+    let closest = null;
+    let bestDist = Infinity;
+
+    for (const star of visibleStars) {
+        const dist = Math.hypot(clickX - star.x, clickY - star.y);
+        if (dist <= star.radius + 8 && dist < bestDist) {
+            bestDist = dist;
+            closest = star;
+        }
+    }
+
+    if (closest) {
+        selectedStarName = closest.name;
+        if (selectedLabel) {
+            selectedLabel.textContent = '${closest.name} - mag ${closest.mag}, alt ${closest.alt.toFixed(1)}°, az ${closest.az.toFixed(1)}°';
+        }
+        renderSky();
+    }
+});
 
 [latInput, lonInput, hoursInput].forEach((el) => {
     if (el) {
