@@ -5,8 +5,8 @@ const numberInputs = document.querySelectorAll('input[type="number"]');
 const latInput = document.getElementById("lat") || numberInputs[0];
 const lonInput = document.getElementById("lon") || numberInputs[1];
 const hoursInput = document.getElementById("hours") || document.querySelector('input[type="range"]');
-const hoursLabel = document.getElementById("hours-value");
-const selectedLabel =  document.getElementById("selected-star") || document.body.lastElementChild;
+const hoursLabel = document.getElementById("hours-val");
+const selectedLabel =  document.getElementById("star-details");
 
 let visibleStars = [];
 let selectedStarName = null;
@@ -134,7 +134,7 @@ canvas.addEventListener("click", (e) => {
     if (closest) {
         selectedStarName = closest.name;
         if (selectedLabel) {
-            selectedLabel.textContent = '${closest.name} - mag ${closest.mag}, alt ${closest.alt.toFixed(1)}°, az ${closest.az.toFixed(1)}°';
+            selectedLabel.textContent = `${closest.name} - mag ${closest.mag}, alt ${closest.alt.toFixed(1)}°, az ${closest.az.toFixed(1)}°`;
         }
         renderSky();
     }
